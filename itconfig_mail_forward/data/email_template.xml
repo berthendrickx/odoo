@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="email_template_itconfig_mail_forward" model="mail.template">
+        <field name="name">Octopus - Forward UBL Invoice</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="subject">Invoice {{ object.name }} - UBL for Octopus</field>
+        <field name="body_html"><![CDATA[
+<p>Dear accountant,</p>
+<p>Please find attached the UBL invoice <strong>{{ object.name }}</strong>
+{% if object.move_type in ('in_invoice', 'in_refund') %}
+(received from {{ object.partner_id.name }})
+{% else %}
+(sent to {{ object.partner_id.name }})
+{% endif %}
+dated {{ object.invoice_date }}.</p>
+<p>This email was generated automatically by Odoo.</p>
+        ]]></field>
+        <field name="auto_delete" eval="True"/>
+    </record>
+</odoo>

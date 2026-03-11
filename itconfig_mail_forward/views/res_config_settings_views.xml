@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_itconfig_mail_forward" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.itconfig_mail_forward</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='audit_trail_setting_container']" position="after">
+                <block title="Accountant Integration">
+                    <setting string="Accountant Software Name"
+                             help="Display name used in the UI, emails and chatter. E.g. 'Octopus' or 'BilltoBox'.">
+                        <field name="itconfig_mail_forward_destination_name"
+                               placeholder="Octopus"/>
+                    </setting>
+                    <setting string="Incoming Invoices (Vendor Bills)"
+                             help="Import address for vendor bills received via Peppol. Typically ends with -PI@import.octopus.be.">
+                        <field name="itconfig_mail_forward_email_incoming"
+                               placeholder="uid-xxxxxx-xx-PI@import.octopus.be"/>
+                    </setting>
+                    <setting string="Outgoing Invoices (Customer Invoices)"
+                             help="Import address for customer invoices sent to clients. Typically ends with -SI@import.octopus.be.">
+                        <field name="itconfig_mail_forward_email_outgoing"
+                               placeholder="uid-xxxxxx-xx-SI@import.octopus.be"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

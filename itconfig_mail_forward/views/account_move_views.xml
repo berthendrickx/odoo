@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="account_move_view_form_itconfig_mail_forward" model="ir.ui.view">
+        <field name="name">account.move.form.itconfig_mail_forward</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='state'][@widget='statusbar']" position="before">
+                <widget name="web_ribbon"
+                        title="Forwarded ✓"
+                        invisible="itconfig_mail_forward_state != 'sent'"
+                        bg_color="bg-success"/>
+                <widget name="web_ribbon"
+                        title="Forward Error"
+                        invisible="itconfig_mail_forward_state != 'error'"
+                        bg_color="bg-danger"/>
+                <field name="itconfig_mail_forward_state"
+                       widget="badge"
+                       invisible="not itconfig_mail_forward_state"
+                       decoration-success="itconfig_mail_forward_state == 'sent'"
+                       decoration-danger="itconfig_mail_forward_state == 'error'"
+                       decoration-warning="itconfig_mail_forward_state == 'pending'"/>
+                <button name="action_forward_to_accountant"
+                        string="⟳ Retry"
+                        type="object"
+                        class="btn-warning"
+                        invisible="itconfig_mail_forward_state != 'error'"
+                        confirm="Retry forwarding to your accountant software?"/>
+                <button name="action_forward_to_accountant"
+                        string="Send to Accountant"
+                        type="object"
+                        class="btn-secondary"
+                        invisible="itconfig_mail_forward_state in ('sent', 'error') or not itconfig_mail_forward_state"/>
+            </xpath>
+
+            <xpath expr="//field[@name='invoice_date']" position="after">
+                <field name="itconfig_mail_forward_date"
+                       string="Forwarded to Accountant"
+                       readonly="1"
+                       invisible="not itconfig_mail_forward_date"/>
+            </xpath>
+
+        </field>
+    </record>
+
+    <record id="account_move_view_tree_itconfig_mail_forward" model="ir.ui.view">
+        <field name="name">account.move.list.itconfig_mail_forward</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_invoice_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='status_in_payment']" position="after">
+                <field name="itconfig_mail_forward_state"
+                       string="Accountant"
+                       optional="show"
+                       widget="badge"
+                       decoration-success="itconfig_mail_forward_state == 'sent'"
+                       decoration-danger="itconfig_mail_forward_state == 'error'"
+                       decoration-warning="itconfig_mail_forward_state == 'pending'"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
